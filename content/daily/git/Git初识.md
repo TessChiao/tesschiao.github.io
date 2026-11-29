@@ -1,10 +1,10 @@
 ---
 type: posts
-date: '2026-10-26T23:59:50+08:00'
-draft: false 
-title: 'Git初识'
-slug: 'git-instroduction'
-summary: '从基本流程到引用机制与对象模型'
+date: "2026-10-26T23:59:50+08:00"
+draft: false
+title: "Git初识"
+slug: "git-instroduction"
+summary: "从基本流程到引用机制与对象模型"
 description: '理解工作区与暂存区、提交、分支、Stash 与远程仓库的核心概念，掌握 commit、push、pull、stash 等日常操作，并简要了解 Git 底层的引用机制与对象模型——一篇帮你在动手之上"知其所以然"的入门笔记。'
 
 # featuredImage: '/featured-image.png'
@@ -13,7 +13,6 @@ tags: ["git"]
 categories: ["daily"]
 
 lightgallery: true
-
 ---
 
 ## 一、Git 的基本使用流程
@@ -26,6 +25,7 @@ lightgallery: true
   PS git config --global user.name "Your Name"
   PS git config --global user.email "your.email@example.com"
   ```
+
 - 初始化仓库：
 
   ```powershell
@@ -189,7 +189,7 @@ git remote add origin <url>
 git remote remove origin
 # 拉去远程仓库origin main分支合并到本地分支，pull = fetch + merge
 git pull origin main
-# 推送本地main分支到远程仓库 origin/main, <本地分支>:<远程分支> 
+# 推送本地main分支到远程仓库 origin/main, <本地分支>:<远程分支>
 git push origin main:main
 # 等价
 git push origin main
