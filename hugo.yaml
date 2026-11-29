@@ -1,0 +1,168 @@
+# 站点基础信息
+baseURL: https://tesschiao.github.io/
+theme: LoveIt
+title: TessChiao Blog
+
+# 语言设置
+defaultContentLanguage: zh-cn
+locale: zh-CN
+label: 简体中文
+hasCJKLanguage: true
+
+# 构建与输出
+enableRobotsTXT: true
+enableEmoji: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+
+pagination:
+  pagerSize: 6
+  path: page
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+# 菜单
+menu:
+  main:
+    - identifier: archives
+      name: 文档
+      url: /archives/
+      weight: 1
+    - identifier: categories
+      name: 分类
+      url: /categories/
+      weight: 2
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 3
+    - identifier: TessChiao
+      name: TessChiao
+      url: https://tesschiao.github.io
+      weight: 4
+
+params:
+  # 站点信息
+  title: TessChiao Blog
+  description: 日常分享，分享生活点滴
+  defaultTheme: auto
+  dateFormat: "2006年01月02日"
+
+  # 作者
+  author:
+    name: Tess
+    email: ""
+    link: ""
+    avatar: ""
+
+  # 顶部导航
+  header:
+    desktopMode: fixed
+    mobileMode: auto
+    title:
+      logo: ""
+      name: TessChiao
+      pre: "<i class='far fa-kiss-wink-heart' aria-hidden='true'></i>"
+      post: ""
+      # 是否为标题显示打字机动画
+      typeit: true 
+
+  # 页脚
+  footer:
+    enable: true
+    custom: ""
+    hugo: true
+    copyright: true
+    author: true
+    since: 2026
+    icp: ""
+    license: ""
+
+  # 各列表页分页
+  section:
+    paginate: 20
+    dateFormat: "01-02"
+    rss: 10
+  list:
+    paginate: 20
+    dateFormat: "01-02"
+    rss: 10
+
+  # 首页
+  home:
+    rss: 10
+    profile:
+      enable: true
+      gravatarEmail: ""
+      avatarURL: "/avatar.png"
+      title: ""
+      subtitle: 日常分享，分享生活点滴
+      typeit: true 
+      extra: ""
+      extraItalic: true
+      social: true
+      disclaimer: ""
+    posts:
+      enable: true
+      paginate: 6
+
+  # 社交链接（留空则不显示）
+  social:
+    GitHub: ""
+    Email: ""
+
+  # 搜索（主题内置弹窗，无需单独页面）
+  search:
+    enable: true
+    type: fuse
+    contentLength: 4000
+    placeholder: 输入关键词搜索...
+    maxResultLength: 10
+    snippetLength: 30
+    highlightTag: em
+    absoluteURL: false
+    fuse:
+      isCaseSensitive: false
+      minMatchCharLength: 2
+      findAllMatches: false
+      location: 0
+      threshold: 0.3
+      distance: 100
+      ignoreLocation: false
+
+  # 文章页
+  page:
+    rssFullText: false
+    linkToMarkdown: false
+    hiddenFromHomePage: false
+    toc:
+      enable: true
+      keepStatic: false
+      auto: true
+    code:
+      copy: true
+      maxShownLines: 50
+      lineNos: false
+      wrap: false
+    math:
+      enable: false
+    share:
+      enable: true
+    comment:
+      enable: false
+
+# 代码高亮
+markup:
+  highlight:
+    noClasses: false
+    lineNos: false
+    codeFences: true
+    guessSyntax: true
+  goldmark:
+    renderer:
+      unsafe: true
