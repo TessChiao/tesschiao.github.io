@@ -29,22 +29,26 @@ outputs:
 # 菜单
 menu:
   main:
-    - identifier: archives
-      name: 文档
-      url: /archives/
+    - identifier: directory
+      name: 目录
+      url: /directory/
       weight: 1
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 2
     - identifier: categories
       name: 分类
       url: /categories/
-      weight: 2
+      weight: 3
     - identifier: tags
       name: 标签
       url: /tags/
-      weight: 3
+      weight: 4
     - identifier: TessChiao
       name: TessChiao
       url: https://tesschiao.github.io
-      weight: 4
+      weight: 5
 
 params:
   # 站点信息
@@ -70,7 +74,7 @@ params:
       pre: "<i class='far fa-kiss-wink-heart' aria-hidden='true'></i>"
       post: ""
       # 是否为标题显示打字机动画
-      typeit: true 
+      typeit: true
 
   # 页脚
   footer:
@@ -102,7 +106,7 @@ params:
       avatarURL: "/avatar.png"
       title: ""
       subtitle: 日常分享，分享生活点滴
-      typeit: true 
+      typeit: true
       extra: ""
       extraItalic: true
       social: true

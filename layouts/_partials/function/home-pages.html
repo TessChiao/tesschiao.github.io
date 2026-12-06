@@ -1,3 +1,4 @@
 {{- /* 首页文章列表：包含 content 下所有分区的普通页面（本博客使用 daily / hugo 等分区） */ -}}
 {{- $pages := where .Site.RegularPages "Params.layout" "!=" "archives" -}}
+{{- $pages = where $pages "Params.layout" "!=" "directory" -}}
 {{- return $pages.ByDate.Reverse -}}

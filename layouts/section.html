@@ -1,0 +1,81 @@
+{{- define "title" -}}
+  {{- .Params.Title | default (T .Section) | default .Section }} - {{ .Site.Title -}}
+{{- end -}}
+
+{{- define "content" -}}
+<div class="page archive">
+  {{- /* Title */ -}}
+  <h2 class="single-title title-pulse">
+    {{- .Params.Title | default (T .Section) | default .Section | emojify -}}
+  </h2>
+
+  {{- /* 返回上一级：顶层目录回到目录页，其余回到父目录 */ -}}
+  {{- $directory := .Site.GetPage "/directory" -}}
+  {{- $up := .Parent.RelPermalink -}}
+  {{- if and .Parent.IsHome $directory -}}
+    {{- $up = $directory.RelPermalink -}}
+  {{- end -}}
+
+  {{- /* 子目录（仅显示有内容的目录） */ -}}
+  {{- $hasSections := false -}}
+  {{- range .Sections -}}
+    {{- if .RegularPagesRecursive -}}
+      {{- $hasSections = true -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if $hasSections -}}
+    <h3 class="group-title">📁 目录</h3>
+    <article class="archive-item">
+      <a href="{{ $up }}" class="archive-item-link">📁 ../</a>
+    </article>
+    {{- range .Sections -}}
+      {{- if .RegularPagesRecursive -}}
+        <article class="archive-item">
+          <a href="{{ .RelPermalink }}" class="archive-item-link">
+            📁 {{ .Params.Title | default (T .Section) | default .Section | emojify }}
+          </a>
+          <span class="archive-item-date">{{ .RegularPagesRecursive | len }} 篇</span>
+        </article>
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* 当前目录文章 */ -}}
+  {{- if .RegularPages -}}
+    {{- if not $hasSections -}}
+      <h3 class="group-title">📁 目录</h3>
+      <article class="archive-item">
+        <a href="{{ $up }}" class="archive-item-link">📁 ../</a>
+      </article>
+    {{- end -}}
+
+    {{- $pages := .RegularPages.GroupByDate "2006" -}}
+    {{- with .Site.Params.section.paginate | default .Site.Params.paginate -}}
+      {{- $pages = $.Paginate $pages . -}}
+    {{- else -}}
+      {{- $pages = .Paginate $pages -}}
+    {{- end -}}
+
+    {{- /* if $hasSections */ -}}
+      <h3 class="group-title">📄 文章</h3>
+    {{- /* end */ -}}
+
+    {{- range $pages.PageGroups -}}
+      <h3 class="group-title">{{ .Key }}</h3>
+      {{- range .Pages -}}
+        <article class="archive-item">
+          <a href="{{ .RelPermalink }}" class="archive-item-link">
+            {{- .Title | emojify -}}
+          </a>
+          <span class="archive-item-date">
+            {{- $.Site.Params.section.dateFormat | default "01-02" | .Date.Format -}}
+          </span>
+        </article>
+      {{- end -}}
+    {{- end -}}
+
+    {{- partial "paginator.html" . -}}
+  {{- end -}}
+</div>
+{{- end -}}
